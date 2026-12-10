@@ -2,6 +2,7 @@
 ufc_athletes <- readr::read_csv("data/ufc_athletes.csv", show_col_types = FALSE)
 ufc_fights   <- readr::read_csv("data/ufc_fights.csv",   show_col_types = FALSE)
 ufcstats_data <- readr::read_csv("data/ufcstats_data.csv", show_col_types = FALSE)
+ufc_sig_strikes <- readr::read_csv("data/ufc_sig_strikes_by_round.csv", show_col_types = FALSE)
 
 ufc_athletes<-ufc_athletes|>
   dplyr::mutate(
@@ -72,3 +73,4 @@ ufc_fights <- ufc_fights |>
 save(ufc_athletes,  file = "data/ufc_athletes.RData")
 save(ufc_fights,    file = "data/ufc_fights.RData")
 save(ufcstats_data, file = "data/ufcstats_data.RData")
+save(ufc_sig_strikes, file="data/ufc_sig_strikes.RData")

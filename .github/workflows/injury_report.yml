@@ -23,7 +23,7 @@ jobs:
         run: pip install --quiet requests pandas pyreadr
 
       - name: Fetch injury report
-        run: python fetch_injuries.py
+        run: python ./scripts/fetch_injuries.py
 
       - name: Commit updated RData file
         run: |

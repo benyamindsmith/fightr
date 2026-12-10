@@ -81,6 +81,105 @@
 <span></span>
 <span><span class="co"># Force a manual refresh of all datasets</span></span>
 <span><span class="fu"><a href="reference/update_all_ufc_data.html">update_all_ufc_data</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<div class="section level3">
+<h3 id="data-model">Data Model<a class="anchor" aria-label="anchor" href="#data-model"></a>
+</h3>
+<pre class="mermaid"><code>erDiagram
+    direction LR
+
+    UFC_ATHLETES ||--o| UFCSTATS_DATA : "matches on name"
+    UFC_ATHLETES ||--o{ UFC_RANKINGS_DATASET : "matches on fighter"
+    UFCSTATS_DATA ||--o{ UFC_FIGHTS : "f1_name or f2_name"
+    UFCSTATS_DATA ||--o{ ULTIMATE_UFC_DATASET : "R_fighter or B_fighter"
+    UFC_FIGHTS ||--o| ULTIMATE_UFC_DATASET : "date and fighter pair"
+    UFC_RANKINGS_DATASET }o--o{ UFC_FIGHTS : "as-of date and weightclass"
+
+    UFC_ATHLETES {
+        string url PK
+        string name
+        string profile_name
+        string nickname
+        string weight_class
+        string status
+        string place_of_birth
+        int age
+        float height
+        float weight
+        float reach
+        float leg_reach
+        date octagon_debut
+        string fighting_style
+        string trains_at
+        int wins_losses_draws
+        float sig_str_landed_absorbed
+        float td_sub_knockdown_avg
+        float pos_and_method_splits
+    }
+
+    UFCSTATS_DATA {
+        string name PK
+        int wins
+        int losses
+        int draws
+        int nc
+        float height
+        float weight
+        float reach
+        string stance
+        date dob
+        float s_lp_m
+        float str_acc
+        float s_ap_m
+        float str_def
+        float td_avg
+        float td_acc
+        float td_def
+        float sub_avg
+    }
+
+    UFC_RANKINGS_DATASET {
+        date date PK
+        string weightclass PK
+        string fighter FK
+        int rank
+    }
+
+    UFC_FIGHTS {
+        string fight_url PK
+        date date
+        string location
+        string f1_name FK
+        string f2_name FK
+        string f1_result
+        string f2_result
+        string weight_class
+        string method
+        int round
+        period time
+        string time_format
+        string referee
+        int judging_details
+    }
+
+    ULTIMATE_UFC_DATASET {
+        date date PK
+        string R_fighter FK
+        string B_fighter FK
+        string Winner
+        string weight_class
+        string gender
+        int no_of_rounds
+        bool title_bout
+        int R_B_odds_and_ev
+        float R_B_physical_cms_lbs
+        int R_B_prior_records_streaks
+        float R_B_rolling_strike_td_avgs
+        int R_B_divisional_ranks
+        string finish_and_details
+        int finish_round_and_time
+        int r_b_method_prop_odds
+    }</code></pre>
+</div>
 </div>
 <div class="section level2">
 <h2 id="id_2-statistical-modeling--prop-probabilities">2. Statistical Modeling &amp; Prop Probabilities<a class="anchor" aria-label="anchor" href="#id_2-statistical-modeling--prop-probabilities"></a>
@@ -98,7 +197,7 @@
 <div class="section level3">
 <h3 id="example-usage">Example Usage<a class="anchor" aria-label="anchor" href="#example-usage"></a>
 </h3>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">fightr</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Predict an outcome using the Bradley-Terry subgraph model</span></span>
@@ -115,7 +214,7 @@
 <h3 id="integrated-visualization">Integrated Visualization<a class="anchor" aria-label="anchor" href="#integrated-visualization"></a>
 </h3>
 <p>By default, <code><a href="reference/model_fight_outcome.html">model_fight_outcome()</a></code> generates a clean <code>ggplot2</code> visualization of the prop odds spread. The plot object is stored within the returned list for easy extraction and further customization.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Extract and display the probability chart</span></span>
 <span><span class="va">matchup_model</span><span class="op">$</span><span class="va">plot</span></span></code></pre></div>
 </div>

@@ -1,3 +1,4 @@
+from pathlib import Path
 import pandas as pd
 import pyreadr
 import requests
@@ -7,6 +8,7 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0",
     "Referer": "https://www.rotowire.com/mma/injury-report.php",
 }
+OUTPUT_PATH = Path("./data/ufc_injury_report.RData")
 
 def main() -> None:
     response = requests.get(URL, headers=HEADERS, timeout=15)
@@ -18,8 +20,10 @@ def main() -> None:
         .assign(player=lambda d: d["player"].str.strip())
     )
 
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+
     pyreadr.write_rdata(
-        "./data/ufc_injury_report.RData",
+        str(OUTPUT_PATH),
         df,
         df_name="ufc_injury_report",
         compress="gzip",

@@ -30,7 +30,105 @@ fights   <- get_ufc_data("ufc_fights")
 # Force a manual refresh of all datasets
 update_all_ufc_data()
 ```
+### Data Model 
 
+```mermaid
+erDiagram
+    direction LR
+
+    UFC_ATHLETES ||--o| UFCSTATS_DATA : "matches on name"
+    UFC_ATHLETES ||--o{ UFC_RANKINGS_DATASET : "matches on fighter"
+    UFCSTATS_DATA ||--o{ UFC_FIGHTS : "f1_name or f2_name"
+    UFCSTATS_DATA ||--o{ ULTIMATE_UFC_DATASET : "R_fighter or B_fighter"
+    UFC_FIGHTS ||--o| ULTIMATE_UFC_DATASET : "date and fighter pair"
+    UFC_RANKINGS_DATASET }o--o{ UFC_FIGHTS : "as-of date and weightclass"
+
+    UFC_ATHLETES {
+        string url PK
+        string name
+        string profile_name
+        string nickname
+        string weight_class
+        string status
+        string place_of_birth
+        int age
+        float height
+        float weight
+        float reach
+        float leg_reach
+        date octagon_debut
+        string fighting_style
+        string trains_at
+        int wins_losses_draws
+        float sig_str_landed_absorbed
+        float td_sub_knockdown_avg
+        float pos_and_method_splits
+    }
+
+    UFCSTATS_DATA {
+        string name PK
+        int wins
+        int losses
+        int draws
+        int nc
+        float height
+        float weight
+        float reach
+        string stance
+        date dob
+        float s_lp_m
+        float str_acc
+        float s_ap_m
+        float str_def
+        float td_avg
+        float td_acc
+        float td_def
+        float sub_avg
+    }
+
+    UFC_RANKINGS_DATASET {
+        date date PK
+        string weightclass PK
+        string fighter FK
+        int rank
+    }
+
+    UFC_FIGHTS {
+        string fight_url PK
+        date date
+        string location
+        string f1_name FK
+        string f2_name FK
+        string f1_result
+        string f2_result
+        string weight_class
+        string method
+        int round
+        period time
+        string time_format
+        string referee
+        int judging_details
+    }
+
+    ULTIMATE_UFC_DATASET {
+        date date PK
+        string R_fighter FK
+        string B_fighter FK
+        string Winner
+        string weight_class
+        string gender
+        int no_of_rounds
+        bool title_bout
+        int R_B_odds_and_ev
+        float R_B_physical_cms_lbs
+        int R_B_prior_records_streaks
+        float R_B_rolling_strike_td_avgs
+        int R_B_divisional_ranks
+        string finish_and_details
+        int finish_round_and_time
+        int r_b_method_prop_odds
+    }
+```
 ## 2. Statistical Modeling & Prop Probabilities
 
 The core analytical engine of `fightr` is `model_fight_outcome()`. This function predicts the probability of a win and the specific method of victory (KO/TKO, Submission, Decision) for any hypothetical or scheduled matchup. 

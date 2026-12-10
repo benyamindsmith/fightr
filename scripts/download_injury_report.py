@@ -19,9 +19,9 @@ def main() -> None:
     )
 
     pyreadr.write_rdata(
-        "mma_injury_report.RData",
+        "./data/ufc_injury_report.RData",
         df,
-        df_name="injury_report",
+        df_name="ufc_injury_report",
         compress="gzip",
     )
 

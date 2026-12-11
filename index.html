@@ -89,17 +89,18 @@
     direction LR
 
     %% Solid line  = exact key within one source (UFCStats)
-    %% Dashed line = cross-source name match or as-of (temporal) join
+    %% Dashed line = name match across sources
 
-    UFC_ATHLETES          |o..o|  UFCSTATS_DATA         : "name"
-    UFC_ATHLETES          |o..o{  UFC_RANKINGS_DATASET  : "name = fighter"
-    UFC_ATHLETES          |o..o|  UFC_INJURY_REPORT     : "name = player"
-    UFCSTATS_DATA         ||--o{  UFC_FIGHTS            : "f1_name / f2_name"
-    UFCSTATS_DATA         ||--o{  UFC_SIG_STRIKES       : "fighter"
-    UFC_FIGHTS            ||--o{  UFC_SIG_STRIKES       : "fight_url id = fight_id"
-    UFCSTATS_DATA         |o..o{  ULTIMATE_UFC_DATASET  : "R_fighter / B_fighter"
-    UFC_FIGHTS            |o..o|  ULTIMATE_UFC_DATASET  : "date + fighter pair"
-    UFC_RANKINGS_DATASET  }o..o{  UFC_FIGHTS            : "fighter, latest date before bout"
+    UFC_INJURY_REPORT     |o..o|  UFC_ATHLETES          : "player = name"
+    UFC_RANKINGS_DATASET  }o..o|  UFC_ATHLETES          : "fighter = name"
+    UFC_ATHLETES          |o..o|  UFCSTATS_DATA         : "name = name"
+    UFCSTATS_DATA         ||--o{  UFC_FIGHTS            : "name = f1_name"
+    UFCSTATS_DATA         ||--o{  UFC_FIGHTS            : "name = f2_name"
+    UFCSTATS_DATA         ||--o{  UFC_SIG_STRIKES       : "name = fighter"
+    UFC_FIGHTS            ||--o{  UFC_SIG_STRIKES       : "fight_url ID = fight_id"
+    UFCSTATS_DATA         |o..o{  ULTIMATE_UFC_DATASET  : "name = R_fighter"
+    UFCSTATS_DATA         |o..o{  ULTIMATE_UFC_DATASET  : "name = B_fighter"
+    UFC_FIGHTS            ||..o|  ULTIMATE_UFC_DATASET  : "date + fighter pair"
 
     UFC_ATHLETES {
         chr    url                PK "ufc.com profile"
@@ -210,7 +211,7 @@
     }
 
     UFC_INJURY_REPORT {
-        chr player  PK,FK
+        chr player  FK
         chr injury
         chr status
     }</code></pre>

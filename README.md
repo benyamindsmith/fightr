@@ -38,97 +38,131 @@ __Note:__ _For readability, related variable groups in `ufc_athletes` (43 column
 erDiagram
     direction LR
 
-    UFC_ATHLETES ||--o| UFCSTATS_DATA : "matches on name"
-    UFC_ATHLETES ||--o{ UFC_RANKINGS_DATASET : "matches on fighter"
-    UFCSTATS_DATA ||--o{ UFC_FIGHTS : "f1_name or f2_name"
-    UFCSTATS_DATA ||--o{ ULTIMATE_UFC_DATASET : "R_fighter or B_fighter"
-    UFC_FIGHTS ||--o| ULTIMATE_UFC_DATASET : "date and fighter pair"
-    UFC_RANKINGS_DATASET }o--o{ UFC_FIGHTS : "as-of date and weightclass"
+    %% Solid line  = exact key within one source (UFCStats)
+    %% Dashed line = cross-source name match or as-of (temporal) join
+
+    UFC_ATHLETES          |o..o|  UFCSTATS_DATA         : "name"
+    UFC_ATHLETES          |o..o{  UFC_RANKINGS_DATASET  : "name = fighter"
+    UFC_ATHLETES          |o..o|  UFC_INJURY_REPORT     : "name = player"
+    UFCSTATS_DATA         ||--o{  UFC_FIGHTS            : "f1_name / f2_name"
+    UFCSTATS_DATA         ||--o{  UFC_SIG_STRIKES       : "fighter"
+    UFC_FIGHTS            ||--o{  UFC_SIG_STRIKES       : "fight_url id = fight_id"
+    UFCSTATS_DATA         |o..o{  ULTIMATE_UFC_DATASET  : "R_fighter / B_fighter"
+    UFC_FIGHTS            |o..o|  ULTIMATE_UFC_DATASET  : "date + fighter pair"
+    UFC_RANKINGS_DATASET  }o..o{  UFC_FIGHTS            : "fighter, latest date before bout"
 
     UFC_ATHLETES {
-        string url PK
-        string name
-        string profile_name
-        string nickname
-        string weight_class
-        string status
-        string place_of_birth
-        int age
-        float height
-        float weight
-        float reach
-        float leg_reach
-        date octagon_debut
-        string fighting_style
-        string trains_at
-        int wins_losses_draws
-        float sig_str_landed_absorbed
-        float td_sub_knockdown_avg
-        float pos_and_method_splits
+        chr    url                PK "ufc.com profile"
+        chr    name                  "join key"
+        chr    profile_name
+        chr    nickname              "+ profile_nickname"
+        chr    weight_class
+        chr    status
+        chr    place_of_birth
+        dbl    age
+        dbl    height                "in"
+        dbl    weight                "lb"
+        dbl    reach                 "+ leg_reach, in"
+        date   octagon_debut
+        chr    fighting_style
+        chr    trains_at
+        chr    wins                  "+ losses, draws"
+        dbl    striking_rates        "landed, absorbed, defense"
+        dbl    grappling_rates       "TD, sub, KD per 15 min"
+        dbl    career_totals         "sig. strikes, takedowns"
+        period average_fight_time
+        dbl    position_splits       "standing, clinch, ground"
+        dbl    method_splits         "KO/TKO, decision, sub"
     }
 
     UFCSTATS_DATA {
-        string name PK
-        int wins
-        int losses
-        int draws
-        int nc
-        float height
-        float weight
-        float reach
-        string stance
+        chr  name  PK
+        dbl  wins
+        dbl  losses
+        dbl  draws
+        dbl  nc
+        dbl  height   "in"
+        dbl  weight   "lb"
+        dbl  reach    "in"
+        chr  stance
         date dob
-        float s_lp_m
-        float str_acc
-        float s_ap_m
-        float str_def
-        float td_avg
-        float td_acc
-        float td_def
-        float sub_avg
-    }
-
-    UFC_RANKINGS_DATASET {
-        date date PK
-        string weightclass PK
-        string fighter FK
-        int rank
+        dbl  s_lp_m
+        dbl  str_acc
+        dbl  s_ap_m
+        dbl  str_def
+        dbl  td_avg
+        dbl  td_acc
+        dbl  td_def
+        dbl  sub_avg
     }
 
     UFC_FIGHTS {
-        string fight_url PK
-        date date
-        string location
-        string f1_name FK
-        string f2_name FK
-        string f1_result
-        string f2_result
-        string weight_class
-        string method
-        int round
+        chr    fight_url  PK
+        date   date
+        chr    location
+        chr    f1_name    FK
+        chr    f1_result
+        chr    f2_name    FK
+        chr    f2_result
+        chr    weight_class
+        chr    method
+        dbl    round
         period time
-        string time_format
-        string referee
-        int judging_details
+        chr    time_format
+        chr    referee
+        dbl    judging_details_succ
+        dbl    judging_details_att
+    }
+
+    UFC_SIG_STRIKES {
+        chr  fight_id   PK,FK
+        dbl  round      PK
+        chr  fighter    PK,FK
+        chr  opponent
+        chr  corner
+        chr  result
+        chr  event_id
+        chr  event_name
+        date event_date
+        chr  event_location
+        chr  weight_class
+        chr  method
+        dbl  sig_str_landed  "+ _att"
+        dbl  by_target       "head, body, leg"
+        dbl  by_position     "distance, clinch, ground"
     }
 
     ULTIMATE_UFC_DATASET {
-        date date PK
-        string R_fighter FK
-        string B_fighter FK
-        string Winner
-        string weight_class
-        string gender
-        int no_of_rounds
-        bool title_bout
-        int R_B_odds_and_ev
-        float R_B_physical_cms_lbs
-        int R_B_prior_records_streaks
-        float R_B_rolling_strike_td_avgs
-        int R_B_divisional_ranks
-        string finish_and_details
-        int finish_round_and_time
-        int r_b_method_prop_odds
+        date date        PK
+        chr  R_fighter   PK,FK
+        chr  B_fighter   PK,FK
+        chr  Winner      "Red / Blue"
+        chr  weight_class
+        chr  gender
+        lgl  title_bout
+        dbl  no_of_rounds
+        chr  location    "+ country"
+        dbl  odds_ev     "R_/B_ odds, EV"
+        dbl  physical    "age, height, reach, weight"
+        dbl  prior_record "wins, losses, streaks"
+        dbl  prior_averages "sig. str, TD, sub"
+        dbl  ranks       "divisional + P4P"
+        dbl  differences "Red minus Blue"
+        chr  finish      "+ details, round, time"
+        dbl  prop_odds   "dec, sub, KO"
+    }
+
+    UFC_RANKINGS_DATASET {
+        date date        PK
+        chr  weightclass PK
+        chr  fighter     PK,FK
+        dbl  rank        "0 = champion"
+    }
+
+    UFC_INJURY_REPORT {
+        chr player  PK,FK
+        chr injury
+        chr status
     }
 ```
 ## 2. Statistical Modeling & Prop Probabilities

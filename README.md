@@ -181,3 +181,4 @@ Future releases of `fightr` will continue to expand the analytical toolset:
 ## Similar Works
 
 - [ufcscrapR](https://github.com/DavesAnalytics/ufcscrapeR)
+- [ufc-data](https://github.com/nlbair/ufc-data)

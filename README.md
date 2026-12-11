@@ -32,7 +32,7 @@ update_all_ufc_data()
 ```
 ### Data Model 
 
-__Note:__ _For readability, related variable groups in `ufc_athletes` (43 columns) and `ultimate_ufc_dataset` (118 columns) are condensed. See ?ufc_athletes and ?ultimate_ufc_dataset for full variable listings. Because these tables originate from separate sources without a shared numeric ID, cross-table joins rely on fighter names and dates._
+__Note:__ _For readability, related variable groups in `ufc_athletes` (43 columns) and `ultimate_ufc_dataset` (118 columns) are condensed. See `?ufc_athletes` and `?ultimate_ufc_dataset` for full variable listings. Because these tables originate from separate sources without a shared numeric ID, cross-table joins rely on fighter names and dates._
 
 ```mermaid
 erDiagram

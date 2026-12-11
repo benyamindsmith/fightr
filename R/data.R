@@ -261,7 +261,7 @@ NULL
 #' across various dates, providing a longitudinal view of a fighter's status
 #' within the promotion.
 #'
-#' @format A data frame (tibble) with 99,847 rows and 4 variables:
+#' @format A data frame (tibble) with 4 variables:
 #' \describe{
 #'   \item{date}{The date the ranking was published (YYYY-MM-DD).}
 #'   \item{weightclass}{The weight division or ranking category (e.g., "Pound-for-Pound", "Heavyweight", "Women's Strawweight").}
@@ -270,5 +270,63 @@ NULL
 #' }
 #' @source Octagon API \url{https://api.octagon-api.com/rankings}
 #' @name ufc_rankings_dataset
+#' @docType data
+NULL
+
+#' UFC Round-by-Round Significant Strikes Data
+#'
+#' A dataset containing round-by-round significant strike statistics for UFC
+#' fights, broken down by target area (head, body, leg) and fighting position
+#' (distance, clinch, ground). Each row represents one fighter's performance
+#' in a single round of a bout.
+#'
+#' @format A tibble with 26 variables:
+#' \describe{
+#'   \item{event_id}{Character. Unique identifier for the UFC event.}
+#'   \item{event_name}{Character. Official name of the UFC event.}
+#'   \item{event_date}{Date. Date on which the event took place.}
+#'   \item{event_location}{Character. City, state/province, and country where the event was held.}
+#'   \item{fight_id}{Character. Unique identifier for the individual bout.}
+#'   \item{weight_class}{Character. Weight division of the bout (e.g., `"Middleweight"`).}
+#'   \item{method}{Character. Method of victory for the bout (e.g., `"U-DEC"`, `"KO/TKO"`, `"SUB"`).}
+#'   \item{round}{Numeric. Round number within the bout (1 to 5).}
+#'   \item{fighter}{Character. Full name of the fighter whose strike statistics are recorded in the row.}
+#'   \item{opponent}{Character. Full name of the opposing fighter.}
+#'   \item{corner}{Character. Assigned corner color for the fighter (`"red"` or `"blue"`).}
+#'   \item{result}{Character. Bout outcome for `fighter` (`"W"` for win, `"L"` for loss, `"D"` for draw, `"NC"` for no contest).}
+#'   \item{sig_str_landed}{Numeric. Total significant strikes landed in the round.}
+#'   \item{sig_str_att}{Numeric. Total significant strikes attempted in the round.}
+#'   \item{head_landed}{Numeric. Significant strikes landed to the opponent's head.}
+#'   \item{head_att}{Numeric. Significant strikes attempted to the opponent's head.}
+#'   \item{body_landed}{Numeric. Significant strikes landed to the opponent's body.}
+#'   \item{body_att}{Numeric. Significant strikes attempted to the opponent's body.}
+#'   \item{leg_landed}{Numeric. Significant strikes landed to the opponent's legs.}
+#'   \item{leg_att}{Numeric. Significant strikes attempted to the opponent's legs.}
+#'   \item{distance_landed}{Numeric. Significant strikes landed from fighting distance.}
+#'   \item{distance_att}{Numeric. Significant strikes attempted from fighting distance.}
+#'   \item{clinch_landed}{Numeric. Significant strikes landed in the clinch.}
+#'   \item{clinch_att}{Numeric. Significant strikes attempted in the clinch.}
+#'   \item{ground_landed}{Numeric. Significant strikes landed on the ground.}
+#'   \item{ground_att}{Numeric. Significant strikes attempted on the ground.}
+#' }
+#' @source UFCStats (\url{http://ufcstats.com/}).
+#' @name ufc_sig_strikes
+#' @docType data
+NULL
+
+
+#' UFC Fighter Injury Report Data
+#'
+#' A dataset containing the current injury, suspension, and availability status
+#' of UFC fighters. Each row represents a single fighter listed on the report.
+#'
+#' @format A data frame with 55 rows and 3 variables:
+#' \describe{
+#'   \item{player}{Character. Full name of the UFC fighter.}
+#'   \item{injury}{Character. Reported injury, reason for absence, or status note (e.g., `"Knee"`, `"Eye"`, `"Suspension"`, `"Undisclosed"`, `"Not Injury Related"`).}
+#'   \item{status}{Character. Current availability status of the fighter (e.g., `"Out"`).}
+#' }
+#' @source RotoWire MMA Injury Report (\url{https://www.rotowire.com/mma/injury-report.php}).
+#' @name ufc_injury_report
 #' @docType data
 NULL

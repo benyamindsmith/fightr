@@ -5,7 +5,7 @@
 \alias{ufc_rankings_dataset}
 \title{UFC Rankings Dataset}
 \format{
-A data frame (tibble) with 99,847 rows and 4 variables:
+A data frame (tibble) with 4 variables:
 \describe{
   \item{date}{The date the ranking was published (YYYY-MM-DD).}
   \item{weightclass}{The weight division or ranking category (e.g., "Pound-for-Pound", "Heavyweight", "Women's Strawweight").}

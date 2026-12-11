@@ -21,18 +21,20 @@ get_ufc_data <- function(
       "ufc_fights",
       "ufcstats_data",
       "ultimate_ufc_dataset",
-      "ufc_rankings_dataset"
+      "ufc_rankings_dataset",
+      "ufc_sig_strikes",
+      "ufc_injury_report"
     ),
-    force_update = FALSE
-) {
+    force_update = FALSE) {
   dataset <- match.arg(dataset)
-
   urls <- c(
-    ufc_athletes  = "https://raw.githubusercontent.com/benyamindsmith/fightr/main/data/ufc_athletes.RData",
-    ufc_fights    = "https://raw.githubusercontent.com/benyamindsmith/fightr/main/data/ufc_fights.RData",
+    ufc_athletes = "https://raw.githubusercontent.com/benyamindsmith/fightr/main/data/ufc_athletes.RData",
+    ufc_fights = "https://raw.githubusercontent.com/benyamindsmith/fightr/main/data/ufc_fights.RData",
     ufcstats_data = "https://raw.githubusercontent.com/benyamindsmith/fightr/main/data/ufcstats_data.RData",
     ultimate_ufc_dataset = "https://raw.githubusercontent.com/benyamindsmith/fightr/main/data/ultimate_ufc_dataset.RData",
-    ufc_rankings_dataset = "https://raw.githubusercontent.com/benyamindsmith/fightr/main/data/ufc_rankings_dataset.RData"
+    ufc_rankings_dataset = "https://raw.githubusercontent.com/benyamindsmith/fightr/main/data/ufc_rankings_dataset.RData",
+    ufc_sig_strikes = "https://raw.githubusercontent.com/benyamindsmith/fightr/main/data/ufc_sig_strikes.RData",
+    ufc_injury_report = "https://raw.githubusercontent.com/benyamindsmith/fightr/main/data/ufc_injury_report.RData"
   )
 
   cache_dir <- tools::R_user_dir("fightr", which = "cache")
@@ -86,13 +88,17 @@ get_ufc_data <- function(
     valid_download <- FALSE
 
     if (identical(dl_status, 0L) || identical(dl_status, 0)) {
-      valid_download <- tryCatch({
-        test_env <- new.env(parent = emptyenv())
-        load(tmp_file, envir = test_env)
-        length(ls(test_env)) > 0
-      }, error = function(e) {
-        FALSE
-      })
+      valid_download <- tryCatch(
+        {
+          test_env <- new.env(parent = emptyenv())
+          load(tmp_file, envir = test_env)
+          length(ls(test_env)) >
+            0
+        },
+        error = function(e) {
+          FALSE
+        }
+      )
     }
 
     if (valid_download) {
@@ -151,7 +157,7 @@ get_ufc_data <- function(
 #' @return Invisibly returns a list containing the file paths of the cached data.
 #' @export
 update_all_ufc_data <- function() {
-  datasets <- c("ufc_athletes", "ufc_fights", "ufcstats_data", "ultimate_ufc_dataset", "ufc_rankings_dataset")
+  datasets <- c("ufc_athletes", "ufc_fights", "ufcstats_data", "ultimate_ufc_dataset", "ufc_rankings_dataset", "ufc_sig_strikes", "ufc_injury_report")
   paths <- list()
 
   for (ds in datasets) {

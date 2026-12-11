@@ -6,7 +6,7 @@
 \usage{
 get_ufc_data(
   dataset = c("ufc_athletes", "ufc_fights", "ufcstats_data", "ultimate_ufc_dataset",
-    "ufc_rankings_dataset"),
+    "ufc_rankings_dataset", "ufc_sig_strikes", "ufc_injury_report"),
   force_update = FALSE
 )
 }

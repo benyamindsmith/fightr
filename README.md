@@ -43,7 +43,6 @@ erDiagram
 
     UFC_INJURY_REPORT     |o..o|  UFC_ATHLETES          : "player = name"
     UFC_RANKINGS          }o--o|  UFC_ATHLETES          : "profile_url = url"
-    UFC_RANKINGS_DATASET  }o..o|  UFC_ATHLETES          : "fighter = name"
     UFC_ATHLETES          |o..o|  UFCSTATS_DATA         : "name = name"
     UFCSTATS_DATA         ||--o{  UFC_FIGHTS            : "name = f1_name"
     UFCSTATS_DATA         ||--o{  UFC_FIGHTS            : "name = f2_name"
@@ -160,13 +159,6 @@ erDiagram
         chr  fighter_name PK
         chr  rank_change
         chr  profile_url  FK "ufc.com profile"
-    }
-
-    UFC_RANKINGS_DATASET {
-        date date        PK
-        chr  weightclass PK
-        chr  fighter     PK,FK
-        dbl  rank        "0 = champion"
     }
 
     UFC_INJURY_REPORT {

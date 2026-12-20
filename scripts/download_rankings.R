@@ -1,3 +1,6 @@
+# UPDATE 2026-12-20: 
+# THIS SCRIPT IS NO LONGER USED AS THE OCTAGON API DOESN'T WORK
+# USING ESPN RANKINGS INSTEAD
 library(httr2)
 library(jsonlite)
 library(dplyr)

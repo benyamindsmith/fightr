@@ -38,10 +38,11 @@ __Note:__ _For readability, related variable groups in `ufc_athletes` (43 column
 erDiagram
     direction LR
 
-    %% Solid line  = exact key within one source (UFCStats)
+    %% Solid line  = exact key within one source (UFCStats / UFC.com)
     %% Dashed line = name match across sources
 
     UFC_INJURY_REPORT     |o..o|  UFC_ATHLETES          : "player = name"
+    UFC_RANKINGS          }o--o|  UFC_ATHLETES          : "profile_url = url"
     UFC_RANKINGS_DATASET  }o..o|  UFC_ATHLETES          : "fighter = name"
     UFC_ATHLETES          |o..o|  UFCSTATS_DATA         : "name = name"
     UFCSTATS_DATA         ||--o{  UFC_FIGHTS            : "name = f1_name"
@@ -151,6 +152,14 @@ erDiagram
         dbl  differences "Red minus Blue"
         chr  finish      "+ details, round, time"
         dbl  prop_odds   "dec, sub, KO"
+    }
+
+    UFC_RANKINGS {
+        chr  division     PK
+        int  rank            "0 = champion"
+        chr  fighter_name PK
+        chr  rank_change
+        chr  profile_url  FK "ufc.com profile"
     }
 
     UFC_RANKINGS_DATASET {
